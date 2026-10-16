@@ -1,0 +1,39 @@
+# بيانات العملاء وقواعد البيانات - لا ترفع أبداً
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+factory_app_data.json
+sales_system_data.json
+*key*.json
+*secret*.json
+*credentials*.json
+*token*.json
+.env
+.env.*
+
+# مجلدات تشغيل وبيانات
+logs/
+backups/
+invoices/
+
+# مخرجات البناء
+build/
+dist/
+Output/
+*.exe
+
+# بايثون
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# محرر
+.vscode/
+*.code-workspace
+backup_settings.json
+
+# نسخ احتياطية مضغوطة (فيها قواعد بيانات)
+*.zip
