@@ -1991,13 +1991,33 @@ class FactoryApp:
             return False
         self._save_backup_settings(external_dir=os.path.normpath(path))
         self._refresh_external_backup_label()
-        self.external_backup_now()
+        self._start_external_backup()
         return True
 
     def external_backup_now(self):
         if not self.debounce_ok("external_backup_now", delay_seconds=2.0):
             return
+        # حالات عادية وليست أخطاء: نتعامل معها برسالة واضحة قبل بدء النسخ
+        base = self._load_backup_settings().get("external_dir")
+        if not base:
+            if messagebox.askyesno(
+                "النسخة الخارجية",
+                "لم يتم اختيار مجلد النسخة الخارجية بعد.\n\n"
+                "هل تريد اختياره الآن؟ (فلاش، هارد خارجي، أو مجلد Google Drive / OneDrive)"
+            ):
+                self.choose_external_backup_dir()
+            return
+        if not os.path.isdir(base):
+            messagebox.showwarning(
+                "النسخة الخارجية",
+                f"المجلد غير متاح حالياً:\n{base}\n\n"
+                "ركّب الفلاش أو تأكد من Google Drive ثم حاول مرة أخرى،\n"
+                "أو اختر مجلداً آخر من الإعدادات."
+            )
+            return
+        self._start_external_backup()
 
+    def _start_external_backup(self):
         def work():
             return self._copy_to_external(self.db.backup(keep=10))
 
