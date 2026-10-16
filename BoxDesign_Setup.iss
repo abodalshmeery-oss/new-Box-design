@@ -10,8 +10,8 @@
 ; ============================================================
 
 #define MyAppName "Box design"
-; يجب أن يطابق APP_VERSION في app.py (وسم الـ Release في GitHub: 1.0.1)
-#define MyAppVersion "1.0.1"
+; يجب أن يطابق APP_VERSION في app.py (وسم الـ Release في GitHub: v1.0.2)
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "boxaiz"
 #define MyAppExeName "app.exe"
 ; Folder that contains app.exe after build.bat:

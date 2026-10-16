@@ -19,7 +19,7 @@ from datetime import datetime
 # ===================== الإصدار والتحديث التلقائي =====================
 # عند كل إصدار جديد: ارفع APP_VERSION هنا وMyAppVersion في BoxDesign_Setup.iss
 # بنفس الرقم، ثم أنشئ Release في GitHub بوسم v<الرقم> وارفع BoxDesign_Setup.exe.
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 # اسم المستودع الذي تُنشر فيه الإصدارات بصيغة "user/repo" (اتركه فارغاً لتعطيل الفحص)
 UPDATE_REPO = "abodalshmeery-oss/box-design-updates"
 
